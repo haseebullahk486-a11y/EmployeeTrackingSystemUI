@@ -1,0 +1,80 @@
+﻿@model EmployeeTrackingSystemUI.Models.EmployeeDto
+
+@if (User.IsInRole("Admin"))
+{
+    Layout = "_AdminLayout";
+}
+
+<h1 class="page-title text-center mb-4">Employee Details</h1>
+
+<div class="form-card p-4">
+    <h4 class="mb-3">Employee Information</h4>
+    <dl class="row mb-4">
+        <dt class="col-sm-4 fw-bold">ID</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Id)</dd>
+
+        <dt class="col-sm-4 fw-bold">User Name</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.UserName)</dd>
+
+        <dt class="col-sm-4 fw-bold">Email</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Email)</dd>
+
+        <dt class="col-sm-4 fw-bold">Password</dt>
+        <dd class="col-sm-8">@Html.DisplayFor(model => model.Password)</dd>
+    </dl>
+
+    <div class="d-flex gap-2">
+        <a asp-action="Edit" asp-route-id="@Model.Id" class="btn btn-primary btn-lg rounded-3">Edit</a>
+        <a asp-action="Index" class="btn btn-secondary btn-lg rounded-3">Back to List</a>
+    </div>
+</div>
+
+<style>
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #3f51b5;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .form-card {
+        background: #ffffff;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        max-width: 500px;
+        margin: auto;
+        padding: 30px;
+        border-top: 5px solid #3f51b5;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+    }
+
+        .form-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+    dt {
+        font-weight: 600;
+    }
+
+    .d-flex {
+        gap: 10px;
+    }
+
+    .btn-primary {
+        min-width: 120px;
+    }
+
+    .btn-secondary {
+        min-width: 120px;
+        background-color: #6c757d;
+        color: white;
+        border: none;
+    }
+
+        .btn-secondary:hover {
+            background-color: #5a6268;
+            color: white;
+        }
+</style>

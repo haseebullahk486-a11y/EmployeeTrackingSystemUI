@@ -1,0 +1,100 @@
+﻿@model EmployeeTrackingSystemUI.Models.EmployeeDto
+
+@if (User.IsInRole("Admin"))
+{
+    Layout = "_AdminLayout";
+}
+
+<h1 class="page-title">Edit Employee</h1>
+
+<div class="form-card">
+    <form asp-action="Edit">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <input type="hidden" asp-for="Id" />
+
+        <div class="form-group mb-3">
+            <label asp-for="UserName" class="form-label fw-bold"></label>
+            <input asp-for="UserName" class="form-control" />
+            <span asp-validation-for="UserName" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Email" class="form-label fw-bold"></label>
+            <input asp-for="Email" class="form-control" />
+            <span asp-validation-for="Email" class="text-danger"></span>
+        </div>
+
+        <div class="form-group mb-3">
+            <label asp-for="Password" class="form-label fw-bold"></label>
+            <input asp-for="Password" class="form-control" type="password" />
+            <span asp-validation-for="Password" class="text-danger"></span>
+        </div>
+
+        <div class="d-grid mt-3">
+            <button type="submit" class="btn btn-submit btn-lg rounded-3">
+                Save
+            </button>
+        </div>
+    </form>
+
+    <a asp-action="Index" class="btn-back">← Back to List</a>
+</div>
+
+<style>
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #3f51b5;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .form-card {
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        max-width: 500px;
+        margin: auto;
+        border-top: 5px solid #3f51b5;
+        transition: .2s ease-in-out;
+    }
+
+        .form-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+    .btn-submit {
+        background: #3f51b5;
+        color: white;
+        font-weight: 600;
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+        .btn-submit:hover {
+            background: #32408f;
+            color: white;
+        }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 15px;
+        color: #3f51b5;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+
+    .form-label {
+        font-weight: 600;
+    }
+</style>
+
+

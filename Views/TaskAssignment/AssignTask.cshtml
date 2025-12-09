@@ -1,0 +1,111 @@
+﻿@model EmployeeTrackingSystemUI.Models.TaskAssignmenDto
+@using EmployeeTrackingSystemUI.Models
+
+@{
+    var role = User.FindFirst(System.Security.Claims.ClaimTypes.Role)?.Value;
+    Layout = role == "Admin" ? "_AdminLayout" : "_Layout";
+    ViewData["Title"] = "Assign Task";
+}
+
+<style>
+    .page-title {
+        font-size: 28px;
+        font-weight: 700;
+        color: #3f51b5;
+        margin-bottom: 20px;
+        text-align: center;
+    }
+
+    .form-card {
+        background: #ffffff;
+        padding: 35px;
+        border-radius: 15px;
+        box-shadow: 0 6px 20px rgba(0,0,0,0.15);
+        max-width: 500px;
+        margin: auto;
+        border-top: 5px solid #3f51b5;
+        transition: .2s ease-in-out;
+    }
+
+        .form-card:hover {
+            transform: scale(1.01);
+            box-shadow: 0 8px 25px rgba(0,0,0,0.25);
+        }
+
+    .btn-submit {
+        background: #3f51b5;
+        color: white;
+        font-weight: 600;
+        width: 100%;
+        padding: 10px;
+        border-radius: 8px;
+    }
+
+        .btn-submit:hover {
+            background: #32408f;
+        }
+
+    .btn-back {
+        display: inline-block;
+        margin-top: 15px;
+        color: #3f51b5;
+        font-weight: 600;
+        text-decoration: none;
+    }
+
+        .btn-back:hover {
+            text-decoration: underline;
+        }
+
+    .form-label {
+        font-weight: 600;
+    }
+</style>
+
+<h2 class="page-title">Assign Task</h2>
+
+<div class="form-card">
+
+    <form asp-action="AssignTask">
+        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+
+        <div class="mb-3">
+            <label asp-for="EmployeeId" class="form-label"></label>
+            <select asp-for="EmployeeId" class="form-select" asp-items="ViewBag.EmployeeList">
+                <option value="">-- Select Employee --</option>
+            </select>
+            <span asp-validation-for="EmployeeId" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Title" class="form-label"></label>
+            <input asp-for="Title" class="form-control" />
+            <span asp-validation-for="Title" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Description" class="form-label"></label>
+            <input asp-for="Description" class="form-control" />
+            <span asp-validation-for="Description" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Status" class="form-label"></label>
+            <select asp-for="Status" class="form-select"
+                    asp-items="Html.GetEnumSelectList<EmployeeTrackingSystemUI.Models.TaskStatus>()">
+                <option value="">-- Select Status --</option>
+            </select>
+            <span asp-validation-for="Status" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="AssignedDate" class="form-label"></label>
+            <input asp-for="AssignedDate" class="form-control" type="date" />
+            <span asp-validation-for="AssignedDate" class="text-danger"></span>
+        </div>
+
+        <button type="submit" class="btn-submit">Assign Task</button>
+    </form>
+
+    <a href="/Task/Index" class="btn-back">← Back to Task List</a>
+</div>

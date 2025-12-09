@@ -1,0 +1,149 @@
+﻿@using Microsoft.AspNetCore.Identity
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] - Employee Portal</title>
+
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.1/font/bootstrap-icons.css" rel="stylesheet" />
+
+    <style>
+        body {
+            background: #f8f9fa;
+            font-family: 'Segoe UI', sans-serif;
+        }
+
+        .navbar-brand i {
+            font-size: 24px;
+            margin-right: 8px;
+        }
+
+        .nav-link {
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+
+            .nav-link:hover, .nav-link.active {
+                color: #0d6efd !important;
+            }
+
+        .dropdown-menu {
+            border-radius: 10px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+
+        footer.footer {
+            padding: 15px 0;
+            margin-top: 50px;
+            background: #ffffff;
+            text-align: center;
+            font-size: 14px;
+            color: #6c757d;
+            border-top: 1px solid #dee2e6;
+        }
+
+        @@media (max-width: 991px) {
+            .navbar-nav .nav-link {
+                margin-bottom: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <nav class="navbar navbar-expand-lg navbar-dark bg-dark shadow-sm">
+        <div class="container-fluid">
+            <a class="navbar-brand" asp-controller="Home" asp-action="Index">
+                <i class="bi bi-building"></i> Employee System
+            </a>
+
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+
+                    @if (User.Identity.IsAuthenticated)
+                    {
+                        @* EMPLOYEE LINKS *@
+
+                        @if (User.IsInRole("Employee"))
+                        {
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "Attendance" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                                   asp-controller="Attendance" asp-action="Index">
+                                    <i class="bi bi-calendar-check-fill"></i> Attendance
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "CheckIn" ? "active" : "")"
+                                   asp-controller="Attendance" asp-action="CheckIn">
+                                    <i class="bi bi-box-arrow-in-down"></i> Check In
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["action"]?.ToString() == "CheckOut" ? "active" : "")"
+                                   asp-controller="Attendance" asp-action="CheckOut">
+                                    <i class="bi bi-box-arrow-up"></i> Check Out
+                                </a>
+                            </li>
+
+                            <li class="nav-item">
+                                <a class="nav-link @(ViewContext.RouteData.Values["controller"]?.ToString() == "TaskAssignment" && ViewContext.RouteData.Values["action"]?.ToString() == "Index" ? "active" : "")"
+                                   asp-controller="TaskAssignment" asp-action="Index">
+                                    <i class="bi bi-list-task"></i> Tasks
+                                </a>
+                            </li>
+
+
+
+                            <li class="nav-item">
+                                <a class="nav-link text-danger" asp-controller="Account" asp-action="Logout">
+                                    <i class="bi bi-box-arrow-right"></i> Logout
+                                </a>
+                            </li>
+                        }
+                    }
+                    else
+                    {
+                        <li class="nav-item">
+                            <a class="nav-link" asp-controller="Account" asp-action="Login">
+                                <i class="bi bi-box-arrow-in-right"></i> Login
+                            </a>
+                        </li>
+                    }
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container mt-4">
+        @RenderBody()
+    </div>
+
+    <footer class="footer">
+        &copy; 2025 EmployeeTrackingSystemUI -
+        <a asp-controller="Home" asp-action="Privacy">Privacy</a>
+    </footer>
+
+    <!-- 1️⃣ Always load jQuery first -->
+    <script src="~/lib/jquery/dist/jquery.min.js"></script>
+
+    <!-- 2️⃣ Validation scripts next -->
+    <script src="~/lib/jquery-validation/dist/jquery.validate.min.js"></script>
+    <script src="~/lib/jquery-validation-unobtrusive/jquery.validate.unobtrusive.min.js"></script>
+
+    <!-- 3️⃣ Bootstrap bundle last -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+    <!-- 4️⃣ Render per-view scripts section at the very end -->
+    @await RenderSectionAsync("Scripts", required: false)
+</body>
+</html>
